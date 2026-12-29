@@ -1,0 +1,6 @@
+{
+  "name": "Peshawar DayMate",
+  "description": "AI-powered local experience planning agent for residents, families, and visitors exploring Peshawar within budget, time, dietary, and accessibility needs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

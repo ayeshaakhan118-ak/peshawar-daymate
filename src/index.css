@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #faf6f0;
+  --color-parchment: #f3ece1;
+  --color-parchment-deep: #e8ded0;
+  --color-paper: #fffdf9;
+  --color-ink: #1e1a16;
+  --color-ink-muted: #5a5147;
+  --color-ink-subtle: #7c7164;
+  --color-rule: #ded5c7;
+  --color-forest: #164236;
+  --color-forest-hover: #0f3229;
+  --color-forest-soft: #e9f0ec;
+  --color-terracotta: #9e4a32;
+  --color-terracotta-soft: #f6ebe7;
+  --color-gold: #9a6e26;
+  --color-gold-soft: #f6efe2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3.font-display,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural jali geometric motif inspired by Peshawar woodwork */
+.jali-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239a6e26' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpath d='M22 2L42 22L22 42L2 22Z'/%3E%3Cpath d='M22 10L34 22L22 34L10 22Z'/%3E%3Ccircle cx='22' cy='22' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+.jali-lattice-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e8d8b9' stroke-width='0.65' stroke-opacity='0.11'%3E%3Cpath d='M24 2L46 24L24 46L2 24Z'/%3E%3Cpath d='M24 11L37 24L24 37L11 24Z'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Editorial diamond rule accent */
+.editorial-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.editorial-rule::before,
+.editorial-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background-color: #ded5c7;
+}
+
+/* Quiet editorial figure zoom */
+.editorial-photo img {
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-photo:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
